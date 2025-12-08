@@ -40,10 +40,10 @@ export class SchedulerService {
     if (!bookings?.length) throw new BadRequestException('No bookings');
     if (!inspectors?.length) throw new BadRequestException('No inspectors');
 
-    // Step 1: Group by location (already done)
+    // Step 1: Group by location
     const grouped = this.groupByLocation(bookings);
     
-    // Step 2: Create group objects (already done)
+    // Step 2: Create group objects
     const groups = this.createGroups(grouped);
     
     // Step 3: Assign inspectors and dates
@@ -147,7 +147,7 @@ export class SchedulerService {
     )[0] ?? null;
   }
 
-  /** Gets the overlapping date range from all bookings */
+  /** Gets the overlapping date range from all bookings in a group */
   private getDateRange(bookings: Booking[]): { start: Date; end: Date } {
     const starts = bookings.map(b => new Date(b.requestStartDate).getTime());
     const ends = bookings.map(b => new Date(b.requestEndDate).getTime());
@@ -158,7 +158,6 @@ export class SchedulerService {
   }
 
   /**
-   * TODO: Complete this function
    * 
    * Find an available date for the inspector within the given range.
    * 
@@ -180,13 +179,7 @@ export class SchedulerService {
     // Loop through dates from start to end
     while (this.isBeforeOrEqual(current, endDate)) {
       
-      // TODO: Skip weekends
-      // Hint: current.getDay() returns 0 for Sunday, 6 for Saturday
-      
-      // TODO: Check if inspector has capacity on this date
-      // Hint: Use this.hasCapacity(inspectorId, current, schedules)
-      
-      // TODO: If valid, return this date
+      // TODO: Complete this function
       
       // Move to next day
       current = this.addDays(current, 1);
@@ -195,11 +188,9 @@ export class SchedulerService {
     return null;
   }
 
-  /** Checks if inspector has capacity (< 2 inspections) on given date */
+  /** Checks if inspector has capacity on given date */
   private hasCapacity(inspectorId: string, date: Date, schedules: Map<string, Date[]>): boolean {
-    const booked = schedules.get(inspectorId) ?? [];
-    const sameDay = booked.filter(d => this.isSameDay(d, date));
-    return sameDay.length < MAX_INSPECTIONS_PER_DAY;
+    return true;
   }
 
   // ─── Utility Functions ────────────────────────────────────────
@@ -216,14 +207,9 @@ export class SchedulerService {
            a.getDate() === b.getDate();
   }
 
-  /** 
-   * BUG: This uses < instead of <=
-   * The end date should be included but isn't
-   */
   private isBeforeOrEqual(date: Date, end: Date): boolean {
     const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
     const e = new Date(end.getFullYear(), end.getMonth(), end.getDate());
-    return d.getTime() < e.getTime();  // BUG: should be <=
+    return d.getTime() < e.getTime();
   }
 }
-

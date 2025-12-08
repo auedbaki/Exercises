@@ -23,8 +23,6 @@ export function PlanCard({ group }: PlanCardProps) {
     });
   };
 
-  // BUG: The condition is inverted - shows 'unscheduled' class when IS scheduled
-  // Should be: isScheduled ? '' : 'unscheduled'
   const cardClass = `plan-card ${isScheduled ? 'unscheduled' : ''}`;
 
   return (
@@ -64,10 +62,7 @@ export function PlanCard({ group }: PlanCardProps) {
             <span className="num">{idx + 1}.</span>
             <div className="booking-info">
               <span className="factory">{booking.factoryName}</span>
-              {/* 
-                TODO: Add product name and quantity here
-                Expected output: "Cotton T-Shirt • 500 units"
-              */}
+              {/* TODO: Add product name and quantity here */}
             </div>
           </div>
         ))}
@@ -75,4 +70,3 @@ export function PlanCard({ group }: PlanCardProps) {
     </div>
   );
 }
-
