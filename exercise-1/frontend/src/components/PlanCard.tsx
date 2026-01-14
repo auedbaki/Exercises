@@ -23,7 +23,7 @@ export function PlanCard({ group }: PlanCardProps) {
     });
   };
 
-  const cardClass = `plan-card ${isScheduled ? 'unscheduled' : ''}`;
+  const cardClass = `plan-card ${!isScheduled ? 'unscheduled' : ''}`;
 
   return (
     <div className={cardClass}>
@@ -63,6 +63,9 @@ export function PlanCard({ group }: PlanCardProps) {
             <div className="booking-info">
               <span className="factory">{booking.factoryName}</span>
               {/* TODO: Add product name and quantity here */}
+              <span style={{marginLeft: '1rem', fontWeight: 'bold'}}>
+                {booking.productName} x {booking.quantity}
+              </span>
             </div>
           </div>
         ))}

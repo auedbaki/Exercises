@@ -180,7 +180,12 @@ export class SchedulerService {
     while (this.isBeforeOrEqual(current, endDate)) {
       
       // TODO: Complete this function
-      
+      const day = current.getDay();
+      if (day !== 0 && day !== 6) {
+        if (this.hasCapacity(inspectorId, current, schedules)) {
+          return new Date(current);
+        }
+      }
       // Move to next day
       current = this.addDays(current, 1);
     }
@@ -190,7 +195,10 @@ export class SchedulerService {
 
   /** Checks if inspector has capacity on given date */
   private hasCapacity(inspectorId: string, date: Date, schedules: Map<string, Date[]>): boolean {
-    return true;
+    const bookedDates = schedules.get(inspectorId) ?? [];
+    const inspectionsOnThatDay = bookedDates.filter(d => this.isSameDay(d, date)
+    );
+    return inspectionsOnThatDay.length < 2;
   }
 
   // ─── Utility Functions ────────────────────────────────────────
